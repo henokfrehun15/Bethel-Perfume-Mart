@@ -1391,6 +1391,95 @@
   white-space: nowrap;
 }
 
+/* ---- Catalogue loading skeleton --------------------------------------- */
+/* Shapes mirror the bold card and page blocks: squared panels and bars,
+   pill controls, so nothing shifts when the products arrive. */
+.skeleton-fill {
+  height: 100%;
+  border-radius: 0;
+}
+
+.skeleton-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 86px;
+  height: 24px;
+  border-radius: 0;
+}
+
+.skeleton-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.skeleton-label {
+  width: 74px;
+  height: 9px;
+  border-radius: 0;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 15px;
+  margin-top: 10px;
+  border-radius: 0;
+}
+
+.skeleton-price {
+  flex: none;
+  width: 84px;
+  height: 15px;
+  border-radius: 0;
+}
+
+.skeleton-eyebrow {
+  width: 128px;
+  height: 10px;
+  margin: 0 auto 18px;
+  border-radius: 0;
+}
+
+.skeleton-heading {
+  width: min(430px, 82%);
+  height: 46px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.skeleton-lede {
+  width: min(520px, 92%);
+  height: 12px;
+  margin: 22px auto 0;
+  border-radius: 0;
+}
+
+.skeleton-search {
+  flex: none;
+  width: min(360px, 100%);
+  height: 56px;
+  border-radius: 999px;
+}
+
+.skeleton-chip {
+  flex: none;
+  width: 104px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.skeleton-meta {
+  width: 120px;
+  height: 10px;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bethel-skeleton::after {
+    animation: none;
+  }
+}
+
 /* ---- Promotion + closing --------------------------------------------- */
 .promotion {
   background: var(--ink);

@@ -1,5 +1,15 @@
+import Skeleton from "@/components/Skeleton";
+import ProductCardSkeleton from "@/components/storefront/ProductCardSkeleton";
+import StorefrontHeader from "@/components/storefront/StorefrontHeader";
+
+const CARD_COUNT = 8;
+const CHIP_COUNT = 4;
+
 /**
  * Skeleton shown while the server renders a filtered catalogue view.
+ *
+ * It mirrors the real page — title, toolbar, results row and card grid —
+ * so the bold layout holds its shape while the data loads.
  *
  * NOTE: the sibling [slug] route deliberately has no loading.tsx —
  * there, a loading boundary swallows the 404 status of notFound()
@@ -8,21 +18,41 @@
  */
 export default function ProductsLoading() {
   return (
-    <div className="grid gap-6 pt-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {Array.from({ length: 8 }).map((_, index) => (
-        <div
-          key={index}
-          className="overflow-hidden rounded-3xl border border-border bg-white"
-        >
-          <div className="aspect-[4/5] animate-pulse bg-primary-light" />
+    <main>
+      <StorefrontHeader />
 
-          <div className="space-y-3 p-5">
-            <div className="h-3 w-20 animate-pulse rounded bg-primary-light" />
-            <div className="h-6 w-3/4 animate-pulse rounded bg-primary-light" />
-            <div className="h-4 w-1/2 animate-pulse rounded bg-primary-light" />
+      <section className="page" aria-busy="true">
+        <p className="sr-only" role="status">
+          Loading fragrances…
+        </p>
+
+        <div className="shop-title">
+          <Skeleton className="skeleton-eyebrow" />
+          <Skeleton className="skeleton-heading" />
+          <Skeleton className="skeleton-lede" />
+        </div>
+
+        <div className="toolbar">
+          <Skeleton className="skeleton-search" />
+
+          <div className="filters">
+            {Array.from({ length: CHIP_COUNT }).map((_, index) => (
+              <Skeleton key={index} className="skeleton-chip" />
+            ))}
           </div>
         </div>
-      ))}
-    </div>
+
+        <div className="result-meta">
+          <Skeleton className="skeleton-meta" />
+          <Skeleton className="skeleton-meta" />
+        </div>
+
+        <div className="product-grid">
+          {Array.from({ length: CARD_COUNT }).map((_, index) => (
+            <ProductCardSkeleton key={index} />
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
